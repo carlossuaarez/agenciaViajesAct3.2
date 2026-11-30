@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'landing.index')->name('home');
-Route::view('/about', 'landing.about')->name('about');
-Route::view('/services', 'landing.services')->name('services');
-Route::view('/contact', 'landing.contact')->name('contact');
+Route::view('/', 'agency.home')->name('home');
+Route::view('/services', 'agency.services')->name('services');
+Route::view('/contact', 'agency.contact')->name('contact');

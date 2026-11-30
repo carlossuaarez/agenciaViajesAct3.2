@@ -1,15 +1,14 @@
-@props(['title', 'content' => null])
+@props(['title', 'price', 'duration', 'description', 'link'])
 
 <div class="card">
-    @if ($slot->isNotEmpty())
-        <div class="card-image">
-            {{ $slot }}
-        </div>
-    @endif
-
-    <h3 class="card-title">{{ $title }}</h3>
-
-    @if ($content)
-        <p class="card-content">{{ $content }}</p>
-    @endif
+    <div class="card-image">
+        {{ $slot }}
+    </div>
+    <div class="card-content">
+        <h3>{{ $title }}</h3>
+        <p class="price">{{ $price }}</p>
+        <p class="duration">{{ $duration }} días</p>
+        <p>{{ $description }}</p>
+        <a href="{{ $link }}" class="btn" target="_blank" rel="noopener">Más información</a>
+    </div>
 </div>
