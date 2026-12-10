@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Employee;
 
+use App\Http\Controllers\UserController;
+
 Route::view('/', 'agency.home')->name('home');
 Route::view('/services', 'agency.services')->name('services');
 Route::view('/contact', 'agency.contact')->name('contact');
@@ -18,3 +20,6 @@ Route::get('/crear-empleado', function () {
 
     return 'Empleado creado correctamente';
 });
+
+Route::get('/', [UserController::class, 'index'])->name('user.index');
+Route::get('/create', [UserController::class, 'create'])->name('user.create');
