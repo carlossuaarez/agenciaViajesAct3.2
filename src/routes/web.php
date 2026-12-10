@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Models\Employee;
+use App\Http\Controllers\RecursoController;
 
 use App\Http\Controllers\UserController;
 
@@ -23,3 +24,9 @@ Route::get('/crear-empleado', function () {
 
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 Route::get('/create', [UserController::class, 'create'])->name('user.create');
+
+
+
+Route::get('/recursos', [RecursoController::class, 'index'])->name('recursos.index');
+Route::get('/recursos/create', [RecursoController::class, 'create'])->name('recursos.create');
+Route::get('/users-with-resources', [UserController::class, 'withResources'])->name('users.withResources');
