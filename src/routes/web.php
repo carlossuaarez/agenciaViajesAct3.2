@@ -4,8 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Models\Employee;
 use App\Http\Controllers\RecursoController;
 use App\Http\Controllers\EmployeeController;
-
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\NoteController;
 
 Route::view('/', 'agency.home')->name('home');
 Route::view('/services', 'agency.services')->name('services');
@@ -37,3 +37,12 @@ Route::get('/employees/by-id', [EmployeeController::class, 'byId'])->name('emplo
 Route::get('/employees/by-lastname', [EmployeeController::class, 'byLastName'])->name('employees.byLastName');
 Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStartsWith'])->name('employees.starts');
 Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])->name('employees.born');
+
+
+Route::get('/', [NoteController::class, 'index'])->name('note.index');
+Route::get('/note/create', [NoteController::class, 'create'])->name('note.create');
+Route::post('/note/store', [NoteController::class, 'store'])->name('note.store');
+Route::get('/note/show/{note}', [NoteController::class, 'show'])->name('note.show');
+Route::get('/note/edit/{note}', [NoteController::class, 'edit'])->name('note.edit');
+Route::put('/note/update/{note}', [NoteController::class, 'update'])->name('note.update');
+Route::delete('/note/delete/{note}', [NoteController::class, 'destroy'])->name('note.destroy');

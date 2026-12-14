@@ -14,6 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->string('title');
             $table->text('description');
+            $table->date('date');
             $table->boolean('done')->default(false);
             $table->timestamps();
             $table->date('deadline')->nullable();
