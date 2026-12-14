@@ -2,20 +2,18 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Listado de Recursos</title>
+    <title>Listado de Usuarios</title>
 </head>
 <body>
-    <h1>Listado de Recursos</h1>
+    <h1>Listado de Usuarios</h1>
 
-    @if ($recursos->isEmpty())
-        <p>No hay recursos disponibles.</p>
+    @if ($usuarios->isEmpty())
+        <p>No hay usuarios disponibles.</p>
     @else
         <ul>
-            @foreach ($recursos as $recurso)
+            @foreach ($usuarios as $usuario)
                 <li>
-                    <strong>{{ $recurso->titulo }}</strong> - {{ $recurso->descripcion }}
-                    <br>
-                    <small>Usuario: {{ $recurso->user->name }}</small>
+                    {{ $loop->iteration }}. {{ $usuario->name }} ({{ $usuario->age }} años)
                 </li>
             @endforeach
         </ul>
